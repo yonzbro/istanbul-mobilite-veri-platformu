@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: dim_hat
+    columns:
+      - name: hat
+        data_tests:
+          - unique
+          - not_null
+      - name: yol_turu
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['OTOYOL', 'RAYLI', 'DENİZ']
+
+  - name: fact_hat_gunluk
+    # Model sözleşmesi: tablonun kolonları ve tipleri aşağıdakilerle aynı olmazsa dbt modeli kurmaz.
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: gun
+        data_type: date
+        constraints:
+          - type: not_null
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_tarih')
+                field: gun
+      - name: hat
+        data_type: varchar
+        constraints:
+          - type: not_null
+        data_tests:                      # ← eklediğin kısım
+          - relationships:
+              arguments:
+                to: ref('dim_hat')       # karşılık aranacak model
+                field: hat               # o modeldeki kolon
+      - name: yolculuk
+        data_type: bigint
+      - name: yolcu
+        data_type: bigint
