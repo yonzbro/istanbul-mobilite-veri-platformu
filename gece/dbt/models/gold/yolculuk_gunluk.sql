@@ -11,6 +11,6 @@ select transition_date                    as gun,
          when 'OTOYOL' then 'Karayolu'
          when 'DENİZ'  then 'Deniz'
        end                                as tur,
-       sum(number_of_passenger)::bigint   as yolculuk
+       sum(number_of_passage)::bigint     as yolculuk
 from {{ ref('toplu_gece') }}
 group by gun, tur
